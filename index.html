@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOL · MapReduce en escena</title>
+<meta name="description" content="Guion de la dramatización: cómo MapReduce cuenta la palabra GOL en un portal deportivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="ball" aria-hidden="true">⚽</span>
+    <div>
+      <h1>GOL: la final del Portal Deportivo</h1>
+      <p>Cómo MapReduce cuenta cuántas veces aparece <b>GOL</b> en un portal web</p>
+    </div>
+  </div>
+  <div class="controls">
+    <span class="lbl">Soy:</span>
+    <div class="seg" id="who" role="group" aria-label="Resaltar mis líneas"></div>
+    <button id="btnPrompter" class="primary">▶ Modo lectura</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="cast" id="cast" aria-label="Reparto"></section>
+
+  <section class="flow" aria-label="Flujo de MapReduce">
+    <div class="step"><b>Páginas</b><span>4 noticias</span></div><i>→</i>
+    <div class="step"><b>Map</b><span>(GOL, 1)</span></div><i>→</i>
+    <div class="step"><b>Shuffle</b><span>agrupa por clave</span></div><i>→</i>
+    <div class="step"><b>Reduce</b><span>suma</span></div><i>→</i>
+    <div class="step res"><b>(GOL, 9)</b><span>resultado</span></div>
+  </section>
+
+  <section class="pages" id="pages" aria-label="Páginas web del portal"></section>
+
+  <section class="script" id="script" aria-label="Guion"></section>
+</main>
+
+<div class="prompter" id="prompter" hidden>
+  <div class="p-top">
+    <span id="pScene"></span>
+    <span id="pCount"></span>
+    <button id="pClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="p-body">
+    <div class="p-who" id="pWho"></div>
+    <div class="p-dir" id="pDir"></div>
+    <div class="p-txt" id="pTxt"></div>
+  </div>
+  <div class="p-next" id="pNext"></div>
+  <div class="p-nav">
+    <button id="pPrev">← Anterior</button>
+    <span class="hint">Flechas ← → o barra espaciadora</span>
+    <button id="pNextBtn" class="primary">Siguiente →</button>
+  </div>
+  <div class="p-bar"><i id="pBar"></i></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
