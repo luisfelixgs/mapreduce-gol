@@ -20,6 +20,17 @@
       <h3>Página ${n}</h3><div>${golify(t)}</div><div class="n">${k} × (GOL, 1)</div></article>`;
   }).join("");
 
+  // Gestos y reacciones de los tres en cada línea
+  const ORDER = Object.keys(CAST);
+  function actsHTML(l) {
+    if (!l.act) return "";
+    const ppl = [...ORDER].sort((a, b) => (b === l.who) - (a === l.who));
+    return `<ul class="acts">${ppl.map((p) => {
+      const speaking = p === l.who || l.who === "Todos";
+      return `<li data-p="${p}" style="--c:${colorOf(p)}"><b>${p}</b><em>${speaking ? "habla" : "reacciona"}</em><span>${esc(l.act[p])}</span></li>`;
+    }).join("")}</ul>`;
+  }
+
   // Guion completo
   let html = "", last = "";
   S.forEach((l, i) => {
@@ -27,7 +38,7 @@
     const rol = CAST[l.who] ? CAST[l.who].rol : "Los tres";
     html += `<div class="line" data-i="${i}" data-who="${l.who}" style="--c:${colorOf(l.who)}" tabindex="0">
       <div class="w">${l.who}<small>${rol}</small></div>
-      <div><div class="d">${esc(l.dir)}</div><div class="t">${golify(l.txt)}</div></div></div>`;
+      <div><div class="d">${esc(l.dir)}</div><div class="t">${golify(l.txt)}</div>${actsHTML(l)}</div></div>`;
   });
   $("script").innerHTML = html;
 
@@ -40,6 +51,7 @@
     document.body.classList.toggle("filter", !!me);
     document.querySelectorAll("#who button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.me === me)));
     document.querySelectorAll(".line").forEach((el) => el.classList.toggle("mine", isMine(S[+el.dataset.i], me)));
+    document.querySelectorAll(".acts li").forEach((li) => li.classList.toggle("me", li.dataset.p === me));
     if (!$("prompter").hidden) render();
   }
   $("who").addEventListener("click", (e) => {
@@ -59,6 +71,8 @@
     $("pDir").textContent = l.dir;
     $("pTxt").innerHTML = golify(l.txt);
     $("pTxt").classList.toggle("dim", !!me && !isMine(l, me));
+    $("pActs").innerHTML = actsHTML(l);
+    $("pActs").querySelectorAll("li").forEach((li) => li.classList.toggle("me", li.dataset.p === me));
     $("pNext").innerHTML = n ? `Sigue: <b style="--c:${colorOf(n.who)};color:${colorOf(n.who)}">${n.who}</b> — ${esc(n.txt.slice(0, 90))}${n.txt.length > 90 ? "…" : ""}` : "Fin del guion. ¡Corten! 🎬";
     $("pBar").style.width = ((cur + 1) / S.length) * 100 + "%";
     $("pPrev").disabled = cur === 0;
