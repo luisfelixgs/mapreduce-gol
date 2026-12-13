@@ -6,6 +6,13 @@
   const golify = (s) => esc(s).replace(/\bGOL\b/g, "<mark>GOL</mark>");
   const isMine = (line, me) => me && (line.who === me || line.who === "Todos");
 
+  // Contenedor de gestos en modo lectura (se crea si la página en caché es antigua)
+  if (!$("pActs")) {
+    const d = document.createElement("div");
+    d.className = "p-acts"; d.id = "pActs";
+    $("pTxt").after(d);
+  }
+
   // Reparto
   $("cast").innerHTML = Object.entries(CAST).map(([n, c]) => {
     const k = S.filter((l) => l.who === n || l.who === "Todos").length;
